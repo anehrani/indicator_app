@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "input_features": [
+    "NVTS",
+    "Puell",
+    "AddrMom",
+    "TxMom"
+  ],
+  "fourier_periods_days": [
+    365.25,
+    1461.0,
+    2922.0
+  ],
+  "annotation_file": "btc_cycle_annotations.csv",
+  "learned_parameters": {
+    "normalization_window": 1095,
+    "label_width_days": 7.0,
+    "weights_top": [
+      1.1279138306107146,
+      0.3775667462675808,
+      0.4375788442223173,
+      0.18315827027269144
+    ],
+    "weights_bottom": [
+      -2.415838952244896,
+      -3.0498687390176773,
+      -2.266979951337056,
+      1.4631251366968576
+    ],
+    "fourier_top": [
+      0.3659694658338533,
+      -2.7763492535756322,
+      0.17579550629781593,
+      1.7998184691699364,
+      -1.2202471941410709,
+      0.4199926526470973
+    ],
+    "fourier_bottom": [
+      -0.35188257116028926,
+      0.9175114760418374,
+      -1.4097172671419032,
+      1.0010220399041323,
+      -2.0020459238646007,
+      2.3591510012234034
+    ],
+    "bias_top": -5.853420538924398,
+    "bias_bottom": -4.151138913581227,
+    "logit_scale_top": -0.10861530024032076,
+    "logit_scale_bottom": -0.39821558100807825
+  },
+  "objective_parameters": {
+    "event_weight": 20.0,
+    "l2_penalty": 0.002,
+    "exclusivity_penalty": 0.02,
+    "threshold": 0.5,
+    "match_window_days": 120,
+    "min_event_separation_days": 30
+  },
+  "optimizer": {
+    "selected": "evolutionary_algorithm",
+    "selected_train_loss": 0.08728285927080356,
+    "candidates": [
+      {
+        "optimizer": "differential_evolution",
+        "train_loss": 0.09756514276905144
+      },
+      {
+        "optimizer": "evolutionary_algorithm",
+        "train_loss": 0.08728285927080356
+      }
+    ],
+    "seed": 42,
+    "maxiter": 80,
+    "popsize": 12,
+    "generations": 100
+  },
+  "train_start": "2013-12-23",
+  "train_end": "2021-08-16",
+  "holdout_start": "2021-08-17",
+  "holdout_end": "2026-08-15",
+  "train_event_metrics": {
+    "top": {
+      "actual_events": 5.0,
+      "predicted_episodes": 10.0,
+      "matched_events": 5.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "median_offset_days": -4.0,
+      "median_abs_offset_days": 5.0
+    },
+    "bottom": {
+      "actual_events": 5.0,
+      "predicted_episodes": 10.0,
+      "matched_events": 5.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "median_offset_days": -4.0,
+      "median_abs_offset_days": 13.0
+    }
+  },
+  "holdout_event_metrics": {
+    "top": {
+      "actual_events": 1.0,
+      "predicted_episodes": 3.0,
+      "matched_events": 1.0,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "median_offset_days": -20.0,
+      "median_abs_offset_days": 20.0
+    },
+    "bottom": {
+      "actual_events": 3.0,
+      "predicted_episodes": 15.0,
+      "matched_events": 3.0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.33333333333333337,
+      "median_offset_days": -13.0,
+      "median_abs_offset_days": 23.0
+    }
+  }
+}

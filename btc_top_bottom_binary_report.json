@@ -1,0 +1,744 @@
+{
+  "schema_version": 2,
+  "model_family": "separate_calibrated_binary_random_forests",
+  "probability_classes": [
+    "none",
+    "top",
+    "bottom"
+  ],
+  "model_feature_columns": [
+    "LogTxCountMomentum",
+    "LogActiveAddressMomentum",
+    "LogNVT90",
+    "LogMVRV",
+    "LogPuellMultiple",
+    "LogBTCTradingVolumeUSD",
+    "LogTxCountMomentumChange1D",
+    "LogTxCountMomentumChange7D",
+    "LogTxCountMomentumChange30D",
+    "LogActiveAddressMomentumChange1D",
+    "LogActiveAddressMomentumChange7D",
+    "LogActiveAddressMomentumChange30D",
+    "LogNVT90Change1D",
+    "LogNVT90Change7D",
+    "LogNVT90Change30D",
+    "LogMVRVChange1D",
+    "LogMVRVChange7D",
+    "LogMVRVChange30D",
+    "LogPuellMultipleChange1D",
+    "LogPuellMultipleChange7D",
+    "LogPuellMultipleChange30D",
+    "LogBTCTradingVolumeUSDChange1D",
+    "LogBTCTradingVolumeUSDChange7D",
+    "LogBTCTradingVolumeUSDChange30D",
+    "LogReturn1D",
+    "LogReturn3D",
+    "LogReturn7D",
+    "LogReturn14D",
+    "LogReturn30D",
+    "LogReturn60D",
+    "LogReturn90D",
+    "PriceVsEMA20",
+    "PriceVsEMA50",
+    "PriceVsEMA200",
+    "PriceVsSMA20",
+    "PriceVsSMA50",
+    "PriceVsSMA200",
+    "DistanceFromHigh30",
+    "DistanceFromHigh90",
+    "DistanceFromHigh365",
+    "DistanceFromLow30",
+    "DistanceFromLow90",
+    "DistanceFromLow365",
+    "DrawdownFromATH",
+    "RSI14",
+    "MACDNormalized",
+    "MACDSignalGap",
+    "ReturnAcceleration7_30",
+    "Trend50_200",
+    "IntradayRange",
+    "CandleBody",
+    "CloseLocation",
+    "GapReturn",
+    "TrueRangePct",
+    "ATR14Pct",
+    "RealizedVol7",
+    "RealizedVol14",
+    "RealizedVol30",
+    "RealizedVol90",
+    "DownsideVol30",
+    "UpsideVol30",
+    "ReturnSkew30",
+    "VolumeRatio7_30",
+    "VolumeRatio30_90",
+    "VolumeZ30",
+    "VolumeZ90",
+    "PriceVolumeCorrelation30",
+    "SignedVolumeMomentum30",
+    "UpDayVolumeShare30",
+    "MVRVZ90",
+    "MVRVZ365",
+    "NVT90Z90",
+    "NVT90Z365",
+    "PuellMultipleZ90",
+    "PuellMultipleZ365",
+    "MVRVPercentile365",
+    "NVT90Percentile365",
+    "PuellMultiplePercentile365",
+    "MVRVAcceleration7_30",
+    "NVT90Acceleration7_30",
+    "PuellMultipleAcceleration7_30",
+    "VolatilityRatio7_30",
+    "VolatilityRatio30_90",
+    "HalvingCycleProgress",
+    "HalvingPhaseSin",
+    "HalvingPhaseCos",
+    "MVRVZ365XReturn30D",
+    "NVT90Z365XReturn30D",
+    "PuellZ365XReturn30D",
+    "VolumeZ30XReturn7D",
+    "FourierP1461p0H1Cos",
+    "FourierP1461p0H1Sin",
+    "FourierP1461p0H2Cos",
+    "FourierP1461p0H2Sin",
+    "FourierP1461p0H3Cos",
+    "FourierP1461p0H3Sin",
+    "FourierP365p25H1Cos",
+    "FourierP365p25H1Sin",
+    "FourierP365p25H2Cos",
+    "FourierP365p25H2Sin",
+    "FourierP365p25H3Cos",
+    "FourierP365p25H3Sin"
+  ],
+  "feature_groups": {
+    "requested_onchain_log_dynamics": [
+      "LogTxCountMomentum",
+      "LogActiveAddressMomentum",
+      "LogNVT90",
+      "LogMVRV",
+      "LogPuellMultiple",
+      "LogBTCTradingVolumeUSD",
+      "LogTxCountMomentumChange1D",
+      "LogTxCountMomentumChange7D",
+      "LogTxCountMomentumChange30D",
+      "LogActiveAddressMomentumChange1D",
+      "LogActiveAddressMomentumChange7D",
+      "LogActiveAddressMomentumChange30D",
+      "LogNVT90Change1D",
+      "LogNVT90Change7D",
+      "LogNVT90Change30D",
+      "LogMVRVChange1D",
+      "LogMVRVChange7D",
+      "LogMVRVChange30D",
+      "LogPuellMultipleChange1D",
+      "LogPuellMultipleChange7D",
+      "LogPuellMultipleChange30D",
+      "LogBTCTradingVolumeUSDChange1D",
+      "LogBTCTradingVolumeUSDChange7D",
+      "LogBTCTradingVolumeUSDChange30D"
+    ],
+    "price_momentum_and_trend": [
+      "LogReturn1D",
+      "LogReturn3D",
+      "LogReturn7D",
+      "LogReturn14D",
+      "LogReturn30D",
+      "LogReturn60D",
+      "LogReturn90D",
+      "PriceVsEMA20",
+      "PriceVsEMA50",
+      "PriceVsEMA200",
+      "PriceVsSMA20",
+      "PriceVsSMA50",
+      "PriceVsSMA200",
+      "DistanceFromHigh30",
+      "DistanceFromHigh90",
+      "DistanceFromHigh365",
+      "DistanceFromLow30",
+      "DistanceFromLow90",
+      "DistanceFromLow365",
+      "DrawdownFromATH",
+      "RSI14",
+      "MACDNormalized",
+      "MACDSignalGap",
+      "ReturnAcceleration7_30",
+      "Trend50_200"
+    ],
+    "ohlc_and_volatility": [
+      "IntradayRange",
+      "CandleBody",
+      "CloseLocation",
+      "GapReturn",
+      "TrueRangePct",
+      "ATR14Pct",
+      "RealizedVol7",
+      "RealizedVol14",
+      "RealizedVol30",
+      "RealizedVol90",
+      "DownsideVol30",
+      "UpsideVol30",
+      "ReturnSkew30"
+    ],
+    "trading_volume_dynamics": [
+      "VolumeRatio7_30",
+      "VolumeRatio30_90",
+      "VolumeZ30",
+      "VolumeZ90",
+      "PriceVolumeCorrelation30",
+      "SignedVolumeMomentum30",
+      "UpDayVolumeShare30"
+    ],
+    "onchain_normalization": [
+      "MVRVZ90",
+      "MVRVZ365",
+      "NVT90Z90",
+      "NVT90Z365",
+      "PuellMultipleZ90",
+      "PuellMultipleZ365",
+      "MVRVPercentile365",
+      "NVT90Percentile365",
+      "PuellMultiplePercentile365",
+      "MVRVAcceleration7_30",
+      "NVT90Acceleration7_30",
+      "PuellMultipleAcceleration7_30"
+    ],
+    "market_and_halving_regime": [
+      "VolatilityRatio7_30",
+      "VolatilityRatio30_90",
+      "HalvingCycleProgress",
+      "HalvingPhaseSin",
+      "HalvingPhaseCos"
+    ],
+    "cross_feature_interactions": [
+      "MVRVZ365XReturn30D",
+      "NVT90Z365XReturn30D",
+      "PuellZ365XReturn30D",
+      "VolumeZ30XReturn7D"
+    ]
+  },
+  "fourier_periods_days": [
+    365.25,
+    1461.0
+  ],
+  "fourier_harmonics": 3,
+  "chronological_split": {
+    "train_start": "2018-01-01",
+    "train_end": "2024-08-01",
+    "purge_gap_days": 7,
+    "holdout_start": "2024-08-09",
+    "holdout_end": "2026-08-08"
+  },
+  "training_parameters": {
+    "selection_trees": 250,
+    "final_trees": 600,
+    "cv_splits": 5,
+    "random_seed": 42
+  },
+  "top_model": {
+    "selected_spec": {
+      "name": "depth6_leaf12_half",
+      "max_depth": 6,
+      "min_samples_leaf": 12,
+      "max_features": 0.5
+    },
+    "candidate_selection": [
+      {
+        "spec": {
+          "name": "depth4_leaf20_sqrt",
+          "max_depth": 4,
+          "min_samples_leaf": 20,
+          "max_features": "sqrt"
+        },
+        "oof_raw_log_loss": 0.27022184103528296,
+        "oof_calibrated_log_loss": 0.10699541737270775,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth6_leaf12_sqrt",
+          "max_depth": 6,
+          "min_samples_leaf": 12,
+          "max_features": "sqrt"
+        },
+        "oof_raw_log_loss": 0.2026091101148154,
+        "oof_calibrated_log_loss": 0.10371435679145989,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth8_leaf8_sqrt",
+          "max_depth": 8,
+          "min_samples_leaf": 8,
+          "max_features": "sqrt"
+        },
+        "oof_raw_log_loss": 0.16581476111263327,
+        "oof_calibrated_log_loss": 0.10219912264504809,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth6_leaf12_half",
+          "max_depth": 6,
+          "min_samples_leaf": 12,
+          "max_features": 0.5
+        },
+        "oof_raw_log_loss": 0.16444015349660657,
+        "oof_calibrated_log_loss": 0.10087266149725176,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth10_leaf5_half",
+          "max_depth": 10,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "oof_raw_log_loss": 0.1267524487443994,
+        "oof_calibrated_log_loss": 0.10198565867470943,
+        "oof_rows": 2000
+      }
+    ],
+    "calibration": {
+      "temperature": 1.0160282724298582,
+      "log_temperature": 0.01590117596386328,
+      "intercept": -1.8497730213470416
+    },
+    "holdout_raw": {
+      "rows": 730,
+      "positive_rows": 31,
+      "prevalence": 0.04246575342465753,
+      "log_loss": 0.15401948701751983,
+      "brier": 0.05086349396144205,
+      "average_precision": 0.40798993144253803,
+      "roc_auc": 0.9612810928053902,
+      "threshold_0_5": {
+        "precision": 0.325,
+        "recall": 0.8387096774193549,
+        "confusion_matrix": [
+          [
+            645,
+            54
+          ],
+          [
+            5,
+            26
+          ]
+        ]
+      }
+    },
+    "holdout_calibrated": {
+      "rows": 730,
+      "positive_rows": 31,
+      "prevalence": 0.04246575342465753,
+      "log_loss": 0.0910525270120714,
+      "brier": 0.029580660489461195,
+      "average_precision": 0.40798993144253803,
+      "roc_auc": 0.9612810928053902,
+      "threshold_0_5": {
+        "precision": 0.42105263157894735,
+        "recall": 0.25806451612903225,
+        "confusion_matrix": [
+          [
+            688,
+            11
+          ],
+          [
+            23,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "bottom_model": {
+    "selected_spec": {
+      "name": "depth6_leaf12_half",
+      "max_depth": 6,
+      "min_samples_leaf": 12,
+      "max_features": 0.5
+    },
+    "candidate_selection": [
+      {
+        "spec": {
+          "name": "depth4_leaf20_sqrt",
+          "max_depth": 4,
+          "min_samples_leaf": 20,
+          "max_features": "sqrt"
+        },
+        "oof_raw_log_loss": 0.20426005657761667,
+        "oof_calibrated_log_loss": 0.11365922720819581,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth6_leaf12_sqrt",
+          "max_depth": 6,
+          "min_samples_leaf": 12,
+          "max_features": "sqrt"
+        },
+        "oof_raw_log_loss": 0.1575303832517442,
+        "oof_calibrated_log_loss": 0.10927670756164846,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth8_leaf8_sqrt",
+          "max_depth": 8,
+          "min_samples_leaf": 8,
+          "max_features": "sqrt"
+        },
+        "oof_raw_log_loss": 0.1335466047944053,
+        "oof_calibrated_log_loss": 0.1076980801246365,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth6_leaf12_half",
+          "max_depth": 6,
+          "min_samples_leaf": 12,
+          "max_features": 0.5
+        },
+        "oof_raw_log_loss": 0.12860587343958294,
+        "oof_calibrated_log_loss": 0.09947399894873626,
+        "oof_rows": 2000
+      },
+      {
+        "spec": {
+          "name": "depth10_leaf5_half",
+          "max_depth": 10,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "oof_raw_log_loss": 0.10699962446901501,
+        "oof_calibrated_log_loss": 0.10017745446691774,
+        "oof_rows": 2000
+      }
+    ],
+    "calibration": {
+      "temperature": 0.9912846531121976,
+      "log_temperature": -0.008753547640652986,
+      "intercept": -1.3086923773069281
+    },
+    "holdout_raw": {
+      "rows": 730,
+      "positive_rows": 32,
+      "prevalence": 0.043835616438356165,
+      "log_loss": 0.1541617643168534,
+      "brier": 0.049906126301141385,
+      "average_precision": 0.41085533048448525,
+      "roc_auc": 0.9609151146131806,
+      "threshold_0_5": {
+        "precision": 0.37142857142857144,
+        "recall": 0.8125,
+        "confusion_matrix": [
+          [
+            654,
+            44
+          ],
+          [
+            6,
+            26
+          ]
+        ]
+      }
+    },
+    "holdout_calibrated": {
+      "rows": 730,
+      "positive_rows": 32,
+      "prevalence": 0.043835616438356165,
+      "log_loss": 0.10281466936553169,
+      "brier": 0.03482366855367275,
+      "average_precision": 0.41085533048448525,
+      "roc_auc": 0.9609151146131806,
+      "threshold_0_5": {
+        "precision": 0.4166666666666667,
+        "recall": 0.625,
+        "confusion_matrix": [
+          [
+            670,
+            28
+          ],
+          [
+            12,
+            20
+          ]
+        ]
+      }
+    }
+  },
+  "combined_holdout": {
+    "rows": 730,
+    "class_counts": {
+      "none": 667,
+      "top": 31,
+      "bottom": 32
+    },
+    "log_loss": 0.19370977849587523,
+    "multiclass_brier": 0.12880924343735048,
+    "balanced_accuracy_argmax": 0.608197917170447,
+    "confusion_matrix": [
+      [
+        628,
+        11,
+        28
+      ],
+      [
+        23,
+        8,
+        0
+      ],
+      [
+        12,
+        0,
+        20
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "none",
+      "top",
+      "bottom"
+    ],
+    "brier_by_class": {
+      "none": 0.06441188608492203,
+      "top": 0.029579924382433308,
+      "bottom": 0.03481743296999515
+    },
+    "average_precision_by_class": {
+      "none": 0.9921181930653673,
+      "top": 0.40600164131518507,
+      "bottom": 0.4108553304844853
+    },
+    "roc_auc_by_class": {
+      "none": 0.9176602175102925,
+      "top": 0.9611887950528405,
+      "bottom": 0.9609151146131806
+    }
+  },
+  "combination_rule": "normalize [1, top_odds, bottom_odds] to obtain [P(none), P(top), P(bottom)]",
+  "deployment_fit": {
+    "trained_through": "2026-08-08",
+    "confirmed_rows": 3142,
+    "top_selected_spec": {
+      "name": "depth6_leaf12_half",
+      "max_depth": 6,
+      "min_samples_leaf": 12,
+      "max_features": 0.5
+    },
+    "bottom_selected_spec": {
+      "name": "depth6_leaf12_half",
+      "max_depth": 6,
+      "min_samples_leaf": 12,
+      "max_features": 0.5
+    }
+  },
+  "feature_importances": {
+    "top": {
+      "CandleBody": 0.2830040549809057,
+      "LogReturn1D": 0.20115189469871594,
+      "LogReturn3D": 0.18291583447575227,
+      "LogReturn7D": 0.17297858219729534,
+      "LogMVRVChange1D": 0.04015970963494211,
+      "CloseLocation": 0.02191734631330869,
+      "LogNVT90Change1D": 0.02073321923565191,
+      "MACDSignalGap": 0.009277485517882269,
+      "LogMVRVChange7D": 0.006000255714897685,
+      "ReturnAcceleration7_30": 0.005874535556790084,
+      "DistanceFromHigh30": 0.0033016285473208822,
+      "PriceVsEMA20": 0.002897461181218425,
+      "LogPuellMultipleChange7D": 0.0028653213387838917,
+      "LogNVT90Change7D": 0.002634558312520436,
+      "PriceVsSMA20": 0.0025613592294775646,
+      "DistanceFromHigh90": 0.0016478213669712208,
+      "MVRVZ365XReturn30D": 0.0015177977847857227,
+      "DistanceFromLow30": 0.0015031525272324092,
+      "LogBTCTradingVolumeUSDChange7D": 0.0012335286258365887,
+      "MVRVAcceleration7_30": 0.0012324463246923738,
+      "LogTxCountMomentumChange7D": 0.0011098281647867448,
+      "TrueRangePct": 0.001008747923645521,
+      "VolumeRatio30_90": 0.0009957883499723665,
+      "IntradayRange": 0.0009835738841027827,
+      "LogTxCountMomentum": 0.000978444098574852,
+      "RSI14": 0.0009509070631870938,
+      "UpsideVol30": 0.0009186352620158518,
+      "RealizedVol90": 0.0009049721439380677,
+      "PuellMultipleAcceleration7_30": 0.000887693341360315,
+      "DistanceFromLow365": 0.0008636502127217634,
+      "FourierP365p25H1Sin": 0.0008423823057273638,
+      "VolatilityRatio7_30": 0.0008355022749037283,
+      "LogNVT90": 0.0008048208895011218,
+      "VolumeZ30XReturn7D": 0.0007922466953718992,
+      "FourierP365p25H3Cos": 0.0007169969314153869,
+      "GapReturn": 0.0007156664489674673,
+      "LogActiveAddressMomentumChange30D": 0.0007021600104672094,
+      "NVT90Acceleration7_30": 0.000689141859745333,
+      "PriceVolumeCorrelation30": 0.0006777993833587235,
+      "NVT90Z90": 0.0006514637065711912,
+      "LogTxCountMomentumChange30D": 0.0005830538660270931,
+      "PuellZ365XReturn30D": 0.0005812968696909921,
+      "LogPuellMultipleChange1D": 0.0005811518660792439,
+      "PuellMultipleZ90": 0.0005808634824406898,
+      "LogBTCTradingVolumeUSDChange1D": 0.0005435688592403182,
+      "FourierP365p25H3Sin": 0.0005191552790821967,
+      "FourierP1461p0H1Sin": 0.000491560938374221,
+      "LogReturn14D": 0.00046405663770830366,
+      "FourierP365p25H2Cos": 0.00044464139710367016,
+      "UpDayVolumeShare30": 0.0004216187688063937,
+      "LogActiveAddressMomentum": 0.0004142190807685731,
+      "FourierP1461p0H2Cos": 0.0004040565611267089,
+      "LogActiveAddressMomentumChange1D": 0.00040066907751816196,
+      "ATR14Pct": 0.0003938299413239718,
+      "RealizedVol14": 0.0003917348192702108,
+      "FourierP1461p0H3Sin": 0.000373251285956364,
+      "RealizedVol30": 0.00037007451144684697,
+      "ReturnSkew30": 0.0003599639137185995,
+      "DistanceFromLow90": 0.000355992910724428,
+      "LogBTCTradingVolumeUSDChange30D": 0.00035541013163829175,
+      "VolumeRatio7_30": 0.0003399392464826687,
+      "FourierP365p25H2Sin": 0.00033497329001702414,
+      "MVRVZ90": 0.00033114139531030507,
+      "NVT90Z365XReturn30D": 0.00032829645320980405,
+      "SignedVolumeMomentum30": 0.0003049613189674797,
+      "RealizedVol7": 0.00029831763199134444,
+      "PuellMultipleZ365": 0.0002883932759857301,
+      "PuellMultiplePercentile365": 0.0002818556820943526,
+      "NVT90Z365": 0.00028032880079568995,
+      "DownsideVol30": 0.0002797860013773406,
+      "LogReturn60D": 0.0002761987267534293,
+      "DrawdownFromATH": 0.00027582267904176016,
+      "NVT90Percentile365": 0.000274910814096609,
+      "LogNVT90Change30D": 0.000259308401181736,
+      "LogActiveAddressMomentumChange7D": 0.00024940493234247807,
+      "DistanceFromHigh365": 0.0002465435613563535,
+      "FourierP1461p0H1Cos": 0.000226926209586684,
+      "VolatilityRatio30_90": 0.00021919587895282994,
+      "FourierP365p25H1Cos": 0.0002158556775736652,
+      "MVRVZ365": 0.00021182419156703537,
+      "VolumeZ90": 0.00020621075142168629,
+      "LogReturn90D": 0.00020334578422411537,
+      "LogMVRVChange30D": 0.0002004693610002266,
+      "VolumeZ30": 0.00020002616283901548,
+      "HalvingCycleProgress": 0.00019422754228322505,
+      "FourierP1461p0H3Cos": 0.00017572146538743748,
+      "LogTxCountMomentumChange1D": 0.00017411914851781952,
+      "PriceVsEMA50": 0.00016706532551380736,
+      "LogMVRV": 0.00016681125131452426,
+      "LogPuellMultiple": 0.0001400788537142532,
+      "LogPuellMultipleChange30D": 0.00012856395930166962,
+      "Trend50_200": 0.00012598777073563974,
+      "LogBTCTradingVolumeUSD": 0.00012023989391415265,
+      "MACDNormalized": 0.00011907241154779556,
+      "HalvingPhaseCos": 0.00011366774523322312,
+      "LogReturn30D": 0.00010966167469027203,
+      "MVRVPercentile365": 0.00010142210051885583,
+      "FourierP1461p0H2Sin": 9.437299245780696e-05,
+      "PriceVsSMA200": 8.756407360188331e-05,
+      "HalvingPhaseSin": 7.342819542879595e-05,
+      "PriceVsSMA50": 7.26186739744497e-05,
+      "PriceVsEMA200": 3.2755980333554664e-05
+    },
+    "bottom": {
+      "LogReturn3D": 0.2865387807579978,
+      "LogReturn7D": 0.18140086643847853,
+      "CandleBody": 0.180338360400692,
+      "LogReturn1D": 0.13541530743226246,
+      "LogMVRVChange1D": 0.07549512946053018,
+      "LogNVT90Change1D": 0.04279796012012344,
+      "CloseLocation": 0.012951588985936381,
+      "DistanceFromLow30": 0.011861566680580297,
+      "PriceVsEMA20": 0.006440393785094265,
+      "LogMVRVChange7D": 0.005809756085086793,
+      "FourierP365p25H2Sin": 0.003118872846776575,
+      "ReturnAcceleration7_30": 0.0030831612880527323,
+      "RealizedVol7": 0.0029523142081855983,
+      "FourierP365p25H3Cos": 0.002119652331176684,
+      "ATR14Pct": 0.0020999575823439755,
+      "MACDSignalGap": 0.0019267061293994742,
+      "FourierP1461p0H3Sin": 0.001871752128443379,
+      "LogPuellMultipleChange1D": 0.00180919118842016,
+      "PuellMultipleAcceleration7_30": 0.0017412667899439126,
+      "FourierP1461p0H1Sin": 0.001645015806121002,
+      "VolumeZ30XReturn7D": 0.0016388266675561528,
+      "LogActiveAddressMomentumChange7D": 0.0015136200411745978,
+      "UpsideVol30": 0.0014934728992079577,
+      "LogTxCountMomentumChange1D": 0.0014095154403203963,
+      "FourierP1461p0H2Cos": 0.0013215876258045056,
+      "RSI14": 0.0012413405515931913,
+      "PuellMultipleZ365": 0.001192744571837867,
+      "FourierP365p25H1Cos": 0.001183698170025206,
+      "VolatilityRatio7_30": 0.0011174252255820541,
+      "LogPuellMultipleChange7D": 0.00100189447225012,
+      "RealizedVol14": 0.0009561517239118847,
+      "IntradayRange": 0.0008174470837071199,
+      "RealizedVol30": 0.000770544978338125,
+      "NVT90Z90": 0.0007221572189730339,
+      "TrueRangePct": 0.0007111385779709445,
+      "NVT90Percentile365": 0.000704973547684634,
+      "FourierP1461p0H2Sin": 0.0006705691189431626,
+      "LogTxCountMomentumChange7D": 0.0006673583295244772,
+      "PriceVolumeCorrelation30": 0.0006192185721785353,
+      "LogActiveAddressMomentumChange30D": 0.00060756338459232,
+      "LogTxCountMomentumChange30D": 0.000595199425380635,
+      "LogBTCTradingVolumeUSDChange1D": 0.0005899399804606443,
+      "LogNVT90Change7D": 0.0005638042186115897,
+      "FourierP365p25H3Sin": 0.0005609528558950386,
+      "FourierP1461p0H1Cos": 0.0005554628460931947,
+      "DistanceFromLow365": 0.0005202807232501767,
+      "LogNVT90": 0.0005018547629149108,
+      "LogActiveAddressMomentum": 0.0004572240694593459,
+      "DistanceFromHigh30": 0.0004560176849407975,
+      "VolumeZ30": 0.0004496868384569711,
+      "VolumeZ90": 0.0004305617208889229,
+      "GapReturn": 0.0004266930791684112,
+      "PuellMultipleZ90": 0.0004147828998785801,
+      "HalvingCycleProgress": 0.00041341664428600123,
+      "MVRVAcceleration7_30": 0.00041188839933986826,
+      "MVRVZ90": 0.00040696161983901975,
+      "HalvingPhaseCos": 0.0004004588097442541,
+      "VolumeRatio30_90": 0.0003908467777503447,
+      "LogBTCTradingVolumeUSDChange7D": 0.00039068712735704523,
+      "FourierP1461p0H3Cos": 0.0003761267686315475,
+      "PuellMultiplePercentile365": 0.000374223154614298,
+      "LogNVT90Change30D": 0.00037065663062623507,
+      "LogTxCountMomentum": 0.00035610864858170494,
+      "LogReturn14D": 0.00032966373316448453,
+      "ReturnSkew30": 0.0003115475246464204,
+      "NVT90Z365": 0.0003092407879498472,
+      "MACDNormalized": 0.0002990873038610592,
+      "DistanceFromHigh90": 0.0002983283335969473,
+      "PriceVsSMA20": 0.0002888403806735803,
+      "LogBTCTradingVolumeUSD": 0.0002777810435717325,
+      "LogReturn90D": 0.0002652480499711603,
+      "LogBTCTradingVolumeUSDChange30D": 0.00026246982784392875,
+      "DownsideVol30": 0.0002582286627287748,
+      "PriceVsEMA50": 0.0002567256125661723,
+      "NVT90Acceleration7_30": 0.00024753627607429024,
+      "MVRVZ365XReturn30D": 0.00024423910263155234,
+      "FourierP365p25H2Cos": 0.0002393587954696208,
+      "FourierP365p25H1Sin": 0.00023832159244691178,
+      "UpDayVolumeShare30": 0.00023196575919641702,
+      "VolatilityRatio30_90": 0.00022941257810732115,
+      "LogPuellMultipleChange30D": 0.00022872407598509447,
+      "PuellZ365XReturn30D": 0.0002285119622924592,
+      "PriceVsSMA50": 0.0002144539232292448,
+      "Trend50_200": 0.00020778366228711283,
+      "DistanceFromLow90": 0.00020516360484081747,
+      "HalvingPhaseSin": 0.00019143200728845424,
+      "LogReturn30D": 0.00018790269191348017,
+      "SignedVolumeMomentum30": 0.000184481287525765,
+      "VolumeRatio7_30": 0.00018098598316676563,
+      "PriceVsEMA200": 0.0001644334517829103,
+      "NVT90Z365XReturn30D": 0.00014161217124841651,
+      "LogMVRVChange30D": 0.00013796193276674262,
+      "LogReturn60D": 0.00013052650755551775,
+      "MVRVPercentile365": 0.00012752015581023917,
+      "MVRVZ365": 0.0001258865070919942,
+      "RealizedVol90": 0.00011178777400948527,
+      "LogActiveAddressMomentumChange1D": 9.940835018835375e-05,
+      "DrawdownFromATH": 9.17479446205315e-05,
+      "DistanceFromHigh365": 8.644353641499865e-05,
+      "LogPuellMultiple": 8.467983089983547e-05,
+      "PriceVsSMA200": 6.782991468679854e-05,
+      "LogMVRV": 2.004302690320466e-05
+    }
+  }
+}
